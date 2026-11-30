@@ -2,11 +2,11 @@ package com.bulat.streetracing
 
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.auth.Auth
+import io.github.jan.supabase.auth.auth
 import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.postgrest.Postgrest
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Order
-import io.github.jan.supabase.postgrest.result.decodeList
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.buildJsonObject
@@ -66,9 +66,9 @@ object SupabaseManager {
         val userId = client.auth.currentUserOrNull()?.id
             ?: error("Сначала войдите в аккаунт.")
 
-        client.from("profiles").update(
-            mapOf("nickname" to nickname)
-        ) {
+        client.from("profiles").update({
+            set("nickname", nickname)
+        }) {
             filter {
                 eq("id", userId)
             }
@@ -115,6 +115,11 @@ private data class NewRaceRecord(
     @SerialName("user_id") val userId: String,
     @SerialName("track_id") val trackId: String,
     @SerialName("time_ms") val timeMs: Long
+)
+
+@Serializable
+private data class ProfileUpdate(
+    val nickname: String
 )
 
 @Serializable

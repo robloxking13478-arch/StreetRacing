@@ -12,8 +12,8 @@ android {
         applicationId = "com.bulat.streetracing"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
 
         buildConfigField("String", "SUPABASE_URL", "\"https://rssqmpuxpmwmlgvpqbjh.supabase.co\"")
         buildConfigField("String", "SUPABASE_PUBLISHABLE_KEY", "\"sb_publishable_l8l9lyHsGrgFvb_vVKrm9A_XYubcAZ3\"")
